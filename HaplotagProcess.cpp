@@ -292,6 +292,11 @@ void HaplotagProcess::processSvRecord(const std::vector<std::string> &fields, in
 }
 
 void HaplotagProcess::processModRecord(const std::vector<std::string> &fields, int haploDir){
+    if (haploDir < 0) return;
+    // phase encodes a methylated read as allele 0, so MR reads vote for the haplotype
+    // carrying allele 0: HP1 (index 0) at 0|1 and HP2 (index 1) at 1|0
+    int methylatedHP = 1 - haploDir;
+
     int read_pos = fields[7].find("MR=");
     read_pos = fields[7].find("=", read_pos);
     read_pos++;
@@ -307,7 +312,7 @@ void HaplotagProcess::processModRecord(const std::vector<std::string> &fields, i
             readSVHapCount[read][0] = 0;
             readSVHapCount[read][1] = 0;
         }
-        readSVHapCount[read][haploDir]++;
+        readSVHapCount[read][methylatedHP]++;
     }
 }
 
