@@ -1531,9 +1531,11 @@ void MethylationGraph::collectStrongPoints(std::set<int> &strongPoints,
         }
         if (checkVariantType(searchNodeIter->first) == VariantType::MOD) {
           hasConnect.insert(searchNodeIter->first);
+          // the CpG that passed the linkage test is the one being searched,
+          // not the node right after the SNP
           if (isGoodConnection(tmp, minimumConnection) &&
-              strongPoints.count(nextNodeIter->first) == 0) {
-            strongPoints.insert(nextNodeIter->first);
+              strongPoints.count(searchNodeIter->first) == 0) {
+            strongPoints.insert(searchNodeIter->first);
           }
         }
         ++searchNodeIter;
